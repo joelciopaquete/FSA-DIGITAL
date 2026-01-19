@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | FSA DIGITAL</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/contato.css"> <!-- CSS específico da página -->
+    <style>
+        /* Estilos inline apenas para esta página */
+        .contato-page {
+            padding-top: 100px; /* Ajuste para navbar fixa */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="/FSADigital.html" class="menu-link">🏠 Home</a></li>
+            <li><a href="/FSADigital.html#servicos" class="menu-link">⚙️ Soluções</a></li>
+            <li><a href="/FSADigital.html#sobre" class="menu-link">ℹ️ Sobre</a></li>
+        </ul>
+    </nav>
+
+    <main class="contato-page">
+        <div class="contato-container">
+            <h1>Entre em Contato</h1>
+            <p class="subtitulo">Escolha a forma de contato mais conveniente para você. Nossa equipe está pronta para ajudar!</p>
+            
+            <div class="contato-grid">
+                <!-- Card de Email -->
+                <div class="contato-card email">
+                    <h3>✉️ Email Corporativo</h3>
+                    <p>Para consultas, orçamentos e informações gerais. Respondemos em até 24 horas úteis.</p>
+                    <div class="contato-email">contato@fsadigital.com.br</div>
+                    <a href="mailto:contato@fsadigital.com.br?subject=Contato%20via%20Site%20FSA%20DIGITAL&body=Olá%20FSA%20Digital,%0D%0A%0D%0AGostaria%20de%20saber%20mais%20sobre%20seus%20serviços.%0D%0A%0D%0ANome:%0D%0AEmpresa:%0D%0ATelefone:%0D%0A%0D%0AMensagem:%0D%0A"
+                       class="email-btn" 
+                       target="_blank">
+                       ✉️ Enviar Email
+                    </a>
+                </div>
+                
+                <!-- Card de WhatsApp -->
+                <div class="contato-card whatsapp">
+                    <h3>💬 WhatsApp Comercial</h3>
+                    <p>Para atendimento rápido, direto e personalizado. Ideal para dúvidas urgentes.</p>
+                    <a href="https://wa.me/244941387131?text=Olá%20FSA%20Digital,%20gostaria%20de%20saber%20mais%20sobre%20seus%20serviços."
+                       class="whatsapp-btn" 
+                       target="_blank">
+                       💬 Conversar no WhatsApp
+                    </a>
+                </div>
+                
+                <!-- Card de Localização -->
+                <div class="contato-card local">
+                    <h3>📍 Localização</h3>
+                    <p><strong>FSA DIGITAL</strong></p>
+                    <p>Empresa de Tecnologia e Soluções Digitais</p>
+                    <p>Angola</p>
+                    <p style="margin-top: 15px; font-style: italic; color: var(--secundaria);">
+                        Atendimento 100% digital e remoto
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Horário de Atendimento -->
+            <div class="horario-atendimento">
+                <h3>⏰ Horário de Atendimento</h3>
+                <p><strong>Segunda a Sexta:</strong> 9h às 18h</p>
+                <p><strong>Sábado:</strong> 9h às 13h</p>
+                <p class="horario-note">
+                    *Feriados: consulte disponibilidade<br>
+                    **Resposta por email em até 24 horas úteis
+                </p>
+            </div>
+            
+            <!-- Mapa (opcional) -->
+            <!--
+            <div class="mapa-local">
+                <iframe src="https://www.google.com/maps/embed?..." 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            -->
+        </div>
+    </main>
+    
+    <script>
+        // Animação suave ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adiciona classe de animação após carregamento
+            setTimeout(() => {
+                document.querySelectorAll('.contato-card, .horario-atendimento').forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                });
+            }, 100);
+            
+            // Efeito de confirmação ao clicar nos botões
+            document.querySelectorAll('.email-btn, .whatsapp-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

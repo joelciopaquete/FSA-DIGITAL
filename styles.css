@@ -1,0 +1,1391 @@
+/* styles.css - CSS Responsivo com Carrossel Automático */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+:root {
+  --primaria: #4f46e5;
+  --secundaria: #7c3aed;
+  --escuro: #0f172a;
+  --maisEscuro: #0a0f1c;
+  --claro: #e2e8f0;
+  --vidro: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  background-color: var(--escuro);
+  color: var(--claro);
+  overflow-x: hidden;
+}
+
+/* CONTAINER RESPONSIVO */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== NAVEGAÇÃO RESPONSIVA ===== */
+.navegacao {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--vidro);
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+}
+
+.menu-link {
+  text-decoration: none;
+  color: var(--claro);
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.menu-link:hover {
+  background: var(--vidro);
+  transform: translateY(-2px);
+}
+
+.menu-link::after {
+  content: '';
+  height: 2px;
+  width: 0;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+  transition: width 0.5s ease;
+}
+
+.menu-link:hover::after {
+  width: 100%;
+}
+
+/* ===== HEADER / CABEÇALHO RESPONSIVO ===== */
+.cabecalho {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 6rem 2rem 4rem;
+  text-align: center;
+}
+
+.LogoFSA {
+  width: min(200px, 40vw);
+  height: min(200px, 40vw);
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);
+  border-radius: 50%;
+  border: 4px solid var(--vidro);
+  animation: flutuar 5s ease-in-out infinite;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: var(--secundaria);
+  font-weight: bold;
+  margin: 1rem 0;
+  line-height: 1.2;
+}
+
+.cabecalho-intro {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: var(--claro);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ===== VIDEO RESPONSIVO ===== */
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* Proporção 16:9 */
+  height: 0;
+  overflow: hidden;
+  width: 90%;
+  max-width: 800px;
+  margin: 100px auto 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.video-container iframe,
+.video-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* ===== SEÇÃO SOBRE RESPONSIVA ===== */
+.sobre {
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem);
+}
+
+.sobre-titulo {
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--claro);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sobre-caixa {
+  padding: clamp(1.5rem, 4vw, 2rem);
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 16px;
+  border: 1px solid var(--vidro);
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sobre-paragrafo {
+  text-align: center;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: 0;
+}
+
+/* ===== CARROSSEL DE SERVIÇOS AUTOMÁTICO ===== */
+.servicos {
+  padding: clamp(3rem, 8vw, 6rem) 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.servicos-titulo {
+  text-align: center;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin-bottom: clamp(2rem, 6vw, 3rem);
+  color: var(--claro);
+}
+
+/* Container do carrossel */
+.servicos-caixa {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  width: max-content;
+  animation: carrossel 30s linear infinite;
+  will-change: transform;
+}
+
+/* Pausar animação no hover */
+.servicos-caixa:hover {
+  animation-play-state: paused;
+}
+
+/* Animação do carrossel */
+@keyframes carrossel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-300px * 4 - 2rem * 4)); /* Ajuste conforme número de cards */
+  }
+}
+
+/* Cards do carrossel */
+.servicos-card {
+  flex: 0 0 300px;
+  min-width: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--vidro);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.servicos-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.3);
+  z-index: 10;
+}
+
+.servicos-card.destaque {
+  border: 2px solid var(--primaria);
+  box-shadow: 0 0 30px rgba(79, 70, 229, 0.4);
+}
+
+.servicos-imagem {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.servicos-card:hover .servicos-imagem {
+  transform: scale(1.05);
+}
+
+.caixa-textos-servicos {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-servicos {
+  font-size: 1.25rem;
+  color: var(--secundaria);
+  margin: 0;
+  font-weight: bold;
+}
+
+.paragrafo-servicos {
+  color: rgba(226, 232, 240, 0.9);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.paragrafo-servicos strong {
+  color: var(--primaria);
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.paragrafo-servicos span {
+  display: block;
+  padding: 0.25rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.paragrafo-servicos span:last-child {
+  border-bottom: none;
+}
+
+/* ===== SEÇÃO CONTATOS RESPONSIVA ===== */
+.contatos {
+  text-align: center;
+  padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem);
+}
+
+.contatos-titulo {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin-bottom: 2rem;
+  color: var(--claro);
+}
+
+.formulario-contatos {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  padding: clamp(1.5rem, 4vw, 2rem);
+  border: 1px solid var(--vidro);
+}
+
+.campo-form {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  color: var(--claro);
+  border: 1px solid var(--vidro);
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.campo-form::placeholder {
+  color: rgba(226, 232, 240, 0.6);
+}
+
+.campo-form:focus {
+  border-color: var(--secundaria);
+  box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.grupo-form {
+  margin-bottom: 1.5rem;
+}
+
+.botao-form {
+  color: var(--claro);
+  background: linear-gradient(45deg, var(--primaria), var(--secundaria));
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  font-size: 1.1rem;
+  transition: all 0.4s ease;
+}
+
+.botao-form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.5);
+}
+
+/* ===== BOTÃO INVESTIMENTOS ===== */
+.cta-investimentos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: clamp(3rem, 6vw, 4rem) 0;
+  padding: 0 1rem;
+}
+
+.btn-investimentos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+  color: #ffffff;
+  padding: clamp(1rem, 3vw, 1.25rem) clamp(1.5rem, 4vw, 2.25rem);
+  font-size: clamp(1rem, 2.5vw, 1.1rem);
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  box-shadow: 0 15px 35px rgba(79, 70, 229, 0.35);
+  min-width: 200px;
+  text-align: center;
+}
+
+.btn-investimentos:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 25px 45px rgba(79, 70, 229, 0.5);
+}
+
+/* ===== PARTÍCULAS DE FUNDO ===== */
+.particulas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.5;
+  background: radial-gradient(circle at 10% 20%, var(--primaria) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, var(--secundaria) 0%, transparent 20%),
+    var(--maisEscuro);
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes flutuar {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* ===== MEDIA QUERIES PARA RESPONSIVIDADE ===== */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+  .menu {
+    gap: 1rem;
+  }
+  
+  .menu-link {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .servicos-card {
+    flex: 0 0 280px;
+    min-width: 280px;
+  }
+  
+  @keyframes carrossel {
+    100% {
+      transform: translateX(calc(-280px * 4 - 2rem * 4));
+    }
+  }
+}
+
+/* Tablets Pequenos e Smartphones Grandes (576px - 768px) */
+@media (max-width: 768px) {
+  .menu {
+    gap: 0.5rem;
+    justify-content: space-around;
+  }
+  
+  .menu-link {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+  }
+  
+  .cabecalho {
+    padding: 5rem 1rem 3rem;
+  }
+  
+  .servicos {
+    padding: 4rem 0.5rem;
+  }
+  
+  .servicos-caixa {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  
+  .servicos-card {
+    flex: 0 0 260px;
+    min-width: 260px;
+  }
+  
+  .servicos-imagem {
+    height: 180px;
+  }
+  
+  @keyframes carrossel {
+    100% {
+      transform: translateX(calc(-260px * 4 - 1.5rem * 4));
+    }
+  }
+  
+  .video-container {
+    margin: 80px auto 30px;
+  }
+}
+
+/* Smartphones (até 576px) */
+@media (max-width: 576px) {
+  .navegacao {
+    padding: 0.75rem 0;
+  }
+  
+  .menu {
+    gap: 0.25rem;
+    padding: 0 0.5rem;
+  }
+  
+  .menu-link {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.5rem;
+  }
+  
+  h1 {
+    font-size: 2.2rem;
+  }
+  
+  .cabecalho-intro {
+    font-size: 1rem;
+  }
+  
+  .sobre-titulo {
+    font-size: 1.8rem;
+  }
+  
+  .sobre-paragrafo {
+    font-size: 1rem;
+  }
+  
+  .servicos-titulo {
+    font-size: 1.6rem;
+  }
+  
+  .servicos-caixa {
+    padding: 1rem;
+    gap: 1rem;
+    animation: carrossel-mobile 25s linear infinite;
+  }
+  
+  .servicos-card {
+    flex: 0 0 220px;
+    min-width: 220px;
+  }
+  
+  .servicos-imagem {
+    height: 150px;
+  }
+  
+  .caixa-textos-servicos {
+    padding: 1rem;
+  }
+  
+  .info-servicos {
+    font-size: 1.1rem;
+  }
+  
+  .paragrafo-servicos span {
+    font-size: 0.85rem;
+  }
+  
+  .btn-investimentos {
+    min-width: 180px;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  
+  .contatos-titulo {
+    font-size: 1.6rem;
+  }
+  
+  .formulario-contatos {
+    padding: 1.5rem;
+  }
+  
+  @keyframes carrossel-mobile {
+    100% {
+      transform: translateX(calc(-220px * 4 - 1rem * 4));
+    }
+  }
+}
+
+/* Smartphones muito pequenos (até 360px) */
+@media (max-width: 360px) {
+  .menu-link {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.4rem;
+  }
+  
+  .servicos-card {
+    flex: 0 0 200px;
+    min-width: 200px;
+  }
+  
+  .servicos-imagem {
+    height: 140px;
+  }
+  
+  @keyframes carrossel-mobile {
+    100% {
+      transform: translateX(calc(-200px * 4 - 1rem * 4));
+    }
+  }
+}
+
+/* iPads em modo paisagem */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .cabecalho {
+    min-height: auto;
+    padding: 8rem 2rem 4rem;
+  }
+  
+  .servicos {
+    padding: 4rem 1rem;
+  }
+}
+
+/* Telas muito grandes (acima de 1920px) */
+@media (min-width: 1921px) {
+  .container {
+    max-width: 1400px;
+  }
+  
+  .servicos-card {
+    flex: 0 0 350px;
+    min-width: 350px;
+  }
+  
+  @keyframes carrossel {
+    100% {
+      transform: translateX(calc(-350px * 4 - 2rem * 4));
+    }
+  }
+}
+
+/* Suporte a hover apenas em dispositivos que suportam */
+@media (hover: hover) {
+  .servicos-card:hover {
+    transform: translateY(-10px) scale(1.03);
+  }
+  
+  .menu-link:hover {
+    background: var(--vidro);
+    transform: translateY(-2px);
+  }
+}
+
+/* Para dispositivos que não suportam hover (touch) */
+@media (hover: none) {
+  .servicos-card:active {
+    transform: translateY(-5px) scale(1.02);
+  }
+  
+  .menu-link:active {
+    background: var(--vidro);
+  }
+}
+
+/* ===== RODAPÉ PROFISSIONAL ===== */
+
+/* Container do rodapé */
+.rodape {
+  background: linear-gradient(135deg, var(--maisEscuro), var(--escuro));
+  border-top: 1px solid var(--vidro);
+  padding: clamp(2rem, 5vw, 4rem) 1rem;
+  margin-top: auto;
+}
+
+.rodape-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* Logo e descrição */
+.rodape-logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.rodape-logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--vidro);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.2);
+  object-fit: cover;
+}
+
+.rodape-descricao {
+  color: rgba(226, 232, 240, 0.8);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  max-width: 300px;
+}
+
+/* Links rápidos */
+.rodape-links h3,
+.rodape-contato h3 {
+  color: var(--claro);
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.rodape-links h3::after,
+.rodape-contato h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+  border-radius: 2px;
+}
+
+.rodape-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.rodape-links a {
+  color: rgba(226, 232, 240, 0.8);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+}
+
+.rodape-links a:hover {
+  color: var(--secundaria);
+  transform: translateX(5px);
+}
+
+.rodape-links a::before {
+  content: '→';
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.rodape-links a:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Seção de contato no rodapé */
+.rodape-contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contato-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.contato-icon {
+  font-size: 1.2rem;
+  color: var(--secundaria);
+  min-width: 24px;
+}
+
+.contato-text {
+  flex: 1;
+  line-height: 1.5;
+}
+
+.contato-text a {
+  color: var(--secundaria);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contato-text a:hover {
+  color: var(--primaria);
+  text-decoration: underline;
+}
+
+/* Botão de contato no rodapé */
+.rodape-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+  color: white;
+  padding: 0.875rem 1.75rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.4s ease;
+  margin-top: 1rem;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+}
+
+.rodape-cta:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(79, 70, 229, 0.4);
+}
+
+/* Linha inferior do rodapé */
+.rodape-bottom {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--vidro);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.copyright {
+  color: rgba(226, 232, 240, 0.6);
+  font-size: 0.9rem;
+}
+
+.rodape-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  color: var(--claro);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.social-link:hover {
+  background: var(--primaria);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+/* Responsividade do rodapé */
+@media (max-width: 768px) {
+  .rodape-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .rodape-logo-section {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .rodape-descricao {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  .rodape-links h3::after,
+  .rodape-contato h3::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .rodape-links a {
+    justify-content: center;
+  }
+  
+  .contato-item {
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .rodape-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .rodape {
+    padding: 2rem 1rem;
+  }
+  
+  .rodape-logo {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .rodape-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Animação de entrada */
+@keyframes slideUpFooter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rodape {
+  animation: slideUpFooter 0.6s ease-out forwards;
+}
+/* ===== MENU DE NAVEGAÇÃO PARA PÁGINAS DE SERVIÇO ===== */
+
+/* Container principal do menu */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo no menu */
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.logo-link:hover {
+  transform: scale(1.05);
+}
+
+.logo-menu {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--primaria);
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.logo-text span {
+  color: var(--secundaria);
+}
+
+/* Menu principal */
+.nav-menu {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: rgba(79, 70, 229, 0.2);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, var(--primaria), var(--secundaria));
+  color: white;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+/* Botão de voltar */
+.btn-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-voltar:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Menu mobile */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+/* Responsividade do menu */
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .nav-link {
+    padding: 0.875rem 1rem;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  
+  .btn-voltar {
+    margin-top: 1rem;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 1.1rem;
+  }
+  
+  .logo-menu {
+    width: 35px;
+    height: 35px;
+  }
+}
+/* TESTE DE ALINHAMENTO - REMOVA DEPOIS */
+.debug * {
+  border: 1px solid red !important;
+  background: rgba(255, 0, 0, 0.05) !important;
+}
+
+.debug-center {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+/* ===== CORREÇÕES PARA CENTRALIZAR PÁGINA PRINCIPAL ===== */
+
+/* RESET PARA GARANTIR ALINHAMENTO */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container principal para centralizar TODO conteúdo */
+.main-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* CABEÇALHO PRINCIPAL - Centralizado */
+.cabecalho {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  padding: 2rem 1rem;
+}
+
+/* Logo centralizada */
+.LogoFSA {
+  display: block;
+  margin: 0 auto 2rem auto;
+}
+
+/* Título h1 centralizado */
+h1 {
+  text-align: center;
+  width: 100%;
+  margin: 1rem auto;
+}
+
+/* Parágrafo do cabeçalho centralizado */
+.cabecalho-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+  display: block;
+}
+
+/* Video centralizado */
+.video-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 2rem auto;
+}
+
+.video-hero video {
+  max-width: 90%;
+  display: block;
+  margin: 0 auto;
+}
+
+/* SEÇÃO SOBRE - Centralizada */
+.sobre {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.sobre-titulo {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.sobre-caixa {
+  max-width: 800px;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.sobre-paragrafo {
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* SEÇÃO SERVIÇOS - Centralizada */
+.servicos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.servicos-titulo {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 3rem;
+}
+
+/* Container dos cards - Mantém carrossel mas centralizado */
+.servicos-caixa-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.servicos-caixa {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+  animation: carrossel 30s linear infinite;
+}
+
+/* Ajuste dos cards para ficarem alinhados */
+.servicos-card {
+  flex: 0 0 300px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.caixa-textos-servicos {
+  text-align: center;
+  width: 100%;
+}
+
+.paragrafo-servicos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.paragrafo-servicos span {
+  text-align: center;
+  display: block;
+}
+
+/* BOTÃO INVESTIMENTOS - Centralizado */
+.cta-investimentos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 3rem 0;
+}
+
+/* SEÇÃO CONTATOS - Centralizada */
+.contatos {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.contatos-titulo {
+  text-align: center;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.formulario-contatos {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* GRUPOS DO FORMULÁRIO */
+.grupo-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.campo-form {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* BOTÃO DO FORMULÁRIO */
+.botao-form {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* RODAPÉ - Centralizado */
+.rodape {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rodape-container {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+/* ===== MEDIA QUERIES PARA CENTRALIZAÇÃO RESPONSIVA ===== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .cabecalho {
+    padding: 1rem;
+  }
+  
+  .cabecalho-intro {
+    padding: 0 1rem;
+  }
+  
+  .video-hero video {
+    max-width: 95%;
+  }
+  
+  .servicos-caixa {
+    gap: 1rem;
+  }
+  
+  .servicos-card {
+    flex: 0 0 280px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .cabecalho {
+    padding: 0.5rem;
+  }
+  
+  h1 {
+    font-size: 2rem;
+    padding: 0 1rem;
+  }
+  
+  .cabecalho-intro {
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+  
+  .video-hero video {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .servicos-card {
+    flex: 0 0 250px;
+  }
+  
+  .formulario-contatos {
+    padding: 1rem;
+  }
+}
